@@ -3,11 +3,11 @@ import { SignInOutput, fetchAuthSession, signIn } from "@aws-amplify/auth";
 import { CognitoIdentityClient } from "@aws-sdk/client-cognito-identity";
 import { fromCognitoIdentityPool } from "@aws-sdk/credential-providers";
 
-// Values updated from lib/outputs.json ("AuthStack-PomodoroPlans")
-const USER_POOL_ID = "eu-west-2_vp6FqciTk";
-const USER_POOL_CLIENT_ID = "6irk04c58fed8tr8upero9f9um";
-const IDENTITY_POOL_ID = "eu-west-2:f70c4a4f-5bc7-449e-918a-eefdc30aed4d";
-const AWS_REGION = "eu-west-2";
+// Updated values from @file_context_0 (1/1008-1013)
+const USER_POOL_ID = "eu-west-2_apAXZPDOF";
+const USER_POOL_CLIENT_ID = "6h0thj4thg08mbu5b4f7bqplf4";
+// const IDENTITY_POOL_ID = ""; // Not provided in output, left blank
+// const AWS_REGION = "eu-west-2";
 
 Amplify.configure({
   Auth: {
@@ -23,9 +23,8 @@ export class AuthService {
     const signInOutput: SignInOutput = await signIn({
       username: userName,
       password: password,
-      options: {
-        authFlowType: "USER_PASSWORD_AUTH",
-      },
+      options: { authFlowType: "USER_SRP_AUTH" },
+
     });
     return signInOutput;
   }
